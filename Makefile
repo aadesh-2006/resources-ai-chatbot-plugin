@@ -16,11 +16,12 @@ endif
 all: build-frontend setup-backend run-api
 
 setup-backend:
-	@if [ ! -d chatbot-core/venv ]; then \
+	@if [ ! -f chatbot-core/venv/.setup-complete ]; then \
 		cd chatbot-core && \
-		$(PYTHON) -m venv venv && \
+		if [ ! -d venv ]; then $(PYTHON) -m venv venv; fi && \
 		. venv/bin/activate && \
-		pip install -r $(REQUIREMENTS); \
+		pip install -r $(REQUIREMENTS) && \
+		touch venv/.setup-complete; \
 	else \
 		echo "Backend already set up. Skipping virtualenv creation and dependencies installation."; \
 	fi
